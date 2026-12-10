@@ -1,0 +1,55 @@
+{
+  "realm": "devops",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Admin role for Grafana" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "gitlab",
+      "name": "Internal GitLab",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "gitlab-secret-123",
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "https://gitlab.local/users/auth/openid_connect/callback"
+      ],
+      "webOrigins": ["https://gitlab.local"]
+    },
+    {
+      "clientId": "grafana",
+      "name": "Internal Grafana",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "grafana-secret-123",
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "http://grafana.local:3000/login/generic_oauth"
+      ],
+      "webOrigins": ["http://grafana.local:3000"]
+    }
+  ],
+  "users": [
+    {
+      "username": "devuser",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "Engineer",
+      "email": "devuser@gitlab.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "devpass123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["admin"]
+    }
+  ]
+}

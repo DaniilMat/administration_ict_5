@@ -1,0 +1,28 @@
+gitlabUrl: https://gitlab.local
+runnerToken: "glrt-t1_gipsMNMsBWm-Df-LexpK"
+certsSecretName: gitlab-cert
+concurrent: 5
+
+rbac:
+  create: true
+
+serviceAccount:
+  create: true
+
+# Для самого пода-менеджера gitlab-runner
+hostAliases:
+  - ip: "172.21.0.3"
+    hostnames:
+      - "gitlab.local"
+
+# Для эфемерных подов CI-задач
+runners:
+  config: |
+    [[runners]]
+      [runners.kubernetes]
+        namespace = "gitlab-runner"
+        image = "python:3.12-slim"
+        pull_policy = "if-not-present"
+        [[runners.kubernetes.host_aliases]]
+          ip = "172.21.0.3"
+          hostnames = ["gitlab.local"]
